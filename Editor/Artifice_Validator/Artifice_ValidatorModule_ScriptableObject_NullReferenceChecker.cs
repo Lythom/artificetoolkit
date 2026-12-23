@@ -57,14 +57,11 @@ namespace ArtificeToolkit.Editor
 
                 var scriptProp = so.FindProperty("m_Script");
 
-                // Case 2: ScriptableObject lost its script field entirely
+                // Native assets (Mesh, TerrainData...) have no script field
                 if (scriptProp == null)
-                {
-                    Logs.Add(CreateMissingScriptableObjectValidatorLog(obj, path, $"Corrupted ScriptableObject (no m_Script): {obj.name}"));
                     continue;
-                }
                 
-                // Case 3: Script field exists but is null
+                // Case 2: Script field exists but is null
                 if (scriptProp.objectReferenceValue == null)
                 {
                     Logs.Add(CreateMissingScriptableObjectValidatorLog(obj, path, $"Corrupted ScriptableObject (missing Script): {obj.name}"));
